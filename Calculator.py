@@ -7,19 +7,24 @@ while True:
     operator = parts[1]
     y = float(parts[2])
 
-    if(operator == "/"):        
-        if(y != 0):
-            ans = x/y
+    match operator:
+        case "/":
+            if(y != 0):
+                ans = x/y
 
-        else:
+            else:
+                ans = "error"
+
+        case "*":
+            ans = x*y
+
+        case "+":
+            ans = x + y
+
+        case "-":
+            ans = x - y
+
+        case _:
             ans = "error"
-    elif(operator == "*"):
-        ans = x*y
-    elif(operator == "+"):
-        ans = x + y
-    elif(operator == "-"): 
-        ans = x - y
-    else:
-        ans = "error"
 
     print("Answer: " + str(ans))
